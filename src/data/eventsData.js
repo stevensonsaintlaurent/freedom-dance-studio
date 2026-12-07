@@ -1,5 +1,5 @@
 import bachaZoukWeekender from "../assets/instructors/bachazouk.webp";
-import freedom from "../assets/instructors/freedom.webp";
+import freedom from "../assets/instructors/freedom.png";
 import ana from "../assets/instructors/ana.jpeg";
 
 export const events = [
@@ -72,43 +72,34 @@ export const events = [
     date: "December 20, 2026",
 
     type: "LIVE CONCERT",
-
-    title: "Freedom Live Band Concert",
-
+    title: "Christmas Dinner",
     instructor: "Freedom Live Band",
+    category: "Live Music / Jazz / Latin / Swing / Big Band",
 
-    category: "Live Music / Jazz / Latin / Big Band",
-
-    time: "To Be Announced",
-
+    time: "5:00 PM",
     duration: "Live Concert",
-
     level: "Open to Everyone",
+    location: "Viva Tequila Vegas, 891 DeMarco Dr, Henderson, NV",
 
-    location: "Venue To Be Announced",
-
+    // Point the freedom image import to the updated Christmas Dinner flyer.
     image: freedom,
     imageFit: "contain",
 
     rehearsal: {
-      day: "Every Saturday",
-      time: "6:00 PM – 7:30 PM",
+      day: "Saturday, December 12 and Saturday, December 19",
+      time: "6:00 PM – 8:00 PM",
       location: "Freedom Dance Studio",
       description:
-        "Weekly rehearsals for participating musicians. Musicians should contact Steven to receive their printed music for their respective instruments.",
+        "Two rehearsals for participating musicians. Contact Steven to get the printed music for your instrument.",
     },
 
-    // Ticket pricing
     price: "$20 Advance",
-
-    regularPrice: "To Be Announced",
-
+    regularPrice: "$40 at the Door",
     priceDetails:
-      "Advance Tickets: $20 per person • Limited availability • Door price to be announced",
+      "$20 per person through Thursday, December 17 at 5:00 PM Las Vegas time • $40 at the door",
 
-    // Concert information
     description:
-      "Join us on Sunday, December 20, 2026, for an unforgettable evening of live music with the Freedom Live Band! Experience an exciting performance featuring talented musicians bringing Jazz, Latin, Swing, Big Band, and timeless classics to life. Celebrate music, culture, and community with family and friends. Advance tickets are only $20 per person! Secure your tickets early and enjoy an incredible live concert experience. The concert venue and starting time will be announced soon. Don't miss this special end-of-year musical celebration!",
+      "Join us for Christmas Dinner with the Freedom Live Band on Sunday, December 20, 2026, at 5:00 PM at Viva Tequila Vegas. Come listen to live jazz, Latin music, swing, and big band classics, grab a bite and a drink, and dance with us! Bring your friends and family to celebrate the holidays. Text Stevenson at (725) 724-0962 for advance tickets.",
 
     button: "Get Your Tickets",
 
