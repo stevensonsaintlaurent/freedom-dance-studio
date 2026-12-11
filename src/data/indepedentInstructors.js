@@ -86,25 +86,6 @@ export const independentClasses = [
   },
 
   {
-    id: "independent-eduardo-reggaeton",
-    day: "Saturday",
-    date: "Every Thursday",
-    time: "7:30 PM – 8:30 PM",
-    dance: "Reggaeton",
-    title: "Reggaeton",
-    instructor: "Eduardo",
-    drop: "$15",
-    level: "Open Level",
-    category: "Reggaeton",
-    type: "independent",
-    phone: "",
-    instagram: "",
-    description: "",
-    video: "",
-    image: edourdo,
-  },
-
-  {
     id: "independent-luis-reparto-sunday",
     day: "Sunday",
     date: "Every Sunday",
