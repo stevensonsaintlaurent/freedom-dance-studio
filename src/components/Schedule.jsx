@@ -28,6 +28,24 @@ import steven from "../assets/instructors/steven.png";
 import luna from "../assets/adriana.jpg";
 import desmond from "../assets/instructors/desmond.jpg";
 
+const studioCalendar = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "America/Los_Angeles",
+});
+const studioDate = () => studioCalendar.format(new Date());
+const breakStart = "2026-12-22";
+const reopening = "2027-01-04";
+const jesusClasses = [
+  { id: "jesus-beginner", time: "7:30 PM", level: "Beginner" },
+  { id: "jesus-open", time: "8:30 PM", level: "Open Level" },
+].map((slot) => ({
+  ...slot,
+  instructor: "Jesús",
+  day: "Thursday",
+  dance: "Bachata Sensual",
+  type: "independent",
+  startDate: "2027-01-07",
+}));
+
 const DAYS = [
   "Monday",
   "Tuesday",
@@ -361,6 +379,12 @@ function Heading({ eyebrow, title, description }) {
 
 export default function Schedule() {
   const navigate = useNavigate();
+  const [today, setToday] = useState(studioDate);
+  useEffect(() => {
+    const timer = window.setInterval(() => setToday(studioDate()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const onBreak = today >= breakStart && today < reopening;
   const [day, setDay] = useState("All");
   const [type, setType] = useState("all");
   const [style, setStyle] = useState("All");
@@ -369,7 +393,7 @@ export default function Schedule() {
   const [selected, setSelected] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
   const allClasses = useMemo(
-    () => [...weeklySchedule, ...independentClasses],
+    () => [...weeklySchedule, ...independentClasses, ...jesusClasses],
     [],
   );
   const styles = useMemo(
@@ -393,7 +417,15 @@ export default function Schedule() {
             [c.dance, c.instructor, c.day, c.level]
               .join(" ")
               .toLowerCase()
-              .includes(search.trim().toLowerCase()),
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .includes(
+                search
+                  .trim()
+                  .toLowerCase()
+                  .normalize("NFD")
+                  .replace(/[\u0300-\u036f]/g, ""),
+              ),
         )
         .sort(
           (a, b) =>
@@ -444,7 +476,7 @@ export default function Schedule() {
   );
   const activeCancellations = cancellations.filter(
     (c) =>
-      c.date >= new Date().toLocaleDateString("en-CA") &&
+      c.date >= today &&
       (day === "All" ||
         DAYS[
           new Date(`${c.date}T12:00:00`).getDay() === 0
@@ -482,6 +514,25 @@ export default function Schedule() {
   return (
     <main className="min-h-screen bg-base-200/40 pb-20">
       <div className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
+        {today < reopening && (
+          <aside
+            role="status"
+            className="mb-6 rounded-3xl bg-primary p-6 text-primary-content"
+          >
+            <h2 className="text-2xl font-black">
+              Holiday break · December 22 – January 3
+            </h2>
+            <p className="mt-2">
+              {onBreak
+                ? "The studio is closed for the holidays."
+                : "Join Luna and Steven on Monday, December 21 for our last classes of 2026!"}{" "}
+              All classes resume Monday, January 4, 2027.
+            </p>
+            <p className="mt-2">
+              Merry Christmas! Thank you for dancing with us.
+            </p>
+          </aside>
+        )}
         <motion.header
           {...ease}
           className="relative mb-14 overflow-hidden rounded-[2rem] bg-neutral px-6 py-14 text-neutral-content shadow-xl sm:px-12 sm:py-20"
@@ -649,6 +700,24 @@ export default function Schedule() {
             title="Weekly class schedule"
             description="Every class shows its start time, end time when known, and total duration. Select multiple classes to book together."
           />
+          {onBreak && (
+            <p className="mb-5 rounded-xl bg-warning/15 p-4 font-bold">
+              No classes during the holiday break. The weekly schedule below
+              resumes January 4.
+            </p>
+          )}
+          {today <= "2027-01-07" && (
+            <aside className="mb-6 rounded-2xl bg-secondary/10 p-5">
+              <h3 className="text-xl font-bold">Welcome, Jesús!</h3>
+              <p>
+                Our new independent instructor teaches Bachata Sensual every
+                Thursday starting January 7, 2027.
+              </p>
+              <p className="mt-2 font-bold">
+                7:30 PM Beginner · 8:30 PM Open Level
+              </p>
+            </aside>
+          )}
           {activeCancellations.map((c) => (
             <div
               key={c.date}
@@ -839,6 +908,12 @@ export default function Schedule() {
                             </div>
                             <p className="mt-2 text-lg font-black leading-snug sm:text-xl">
                               {info.range}
+                              {item.startDate === "2027-01-07" &&
+                                today < item.startDate && (
+                                  <span className="block text-sm">
+                                    Starts January 7, 2027
+                                  </span>
+                                )}
                             </p>
                             <span className="mt-3 inline-flex rounded-lg bg-primary px-3 py-1.5 text-sm font-extrabold text-primary-content">
                               <Clock3 size={15} className="mr-2" />
