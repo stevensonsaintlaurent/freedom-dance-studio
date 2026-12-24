@@ -62,7 +62,7 @@ const weeklySchedule = [
     time: "6:00 PM",
     dance: "Beginner Kizomba",
     instructor: "Stevenson",
-    drop: "Free",
+    drop: "$20",
     level: "Beginner Friendly",
     image: steven,
     durationMinutes: 60,
@@ -73,7 +73,7 @@ const weeklySchedule = [
     time: "6:00 PM",
     dance: "Ladies Styling Bachata",
     instructor: "Luna",
-    drop: "$15",
+    drop: "$20",
     level: "Beginner Friendly",
     image: luna,
     durationMinutes: 60,
@@ -84,7 +84,7 @@ const weeklySchedule = [
     time: "7:00 PM",
     dance: "Beginner Bachata",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Beginner Friendly",
     image: steven,
     durationMinutes: 60,
@@ -95,7 +95,7 @@ const weeklySchedule = [
     time: "8:00 PM",
     dance: "Beginner Bachata Man Styling",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$30",
     level: "Beginner Friendly",
     image: steven,
     durationMinutes: 90,
@@ -106,7 +106,7 @@ const weeklySchedule = [
     time: "6:00 PM",
     dance: "Beginner Salsa",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Beginner Friendly",
     image: steven,
     durationMinutes: 60,
@@ -117,7 +117,7 @@ const weeklySchedule = [
     time: "7:00 PM",
     dance: "Beginner Bachata",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Beginner Friendly",
     image: steven,
     durationMinutes: 60,
@@ -128,7 +128,7 @@ const weeklySchedule = [
     time: "8:00 PM",
     dance: "Konpa",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Open Level",
     image: steven,
     durationMinutes: 60,
@@ -139,7 +139,7 @@ const weeklySchedule = [
     time: "6:00 PM",
     dance: "Intermediate & Beyond Kizomba",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Intermediate & Beyond",
     image: steven,
     durationMinutes: 60,
@@ -150,7 +150,7 @@ const weeklySchedule = [
     time: "7:00 PM",
     dance: "Intermediate & Beyond Bachata Sensual",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Intermediate & Beyond",
     image: steven,
     durationMinutes: 60,
@@ -161,7 +161,7 @@ const weeklySchedule = [
     time: "6:30 PM",
     dance: "Ladies Styling Bachata",
     instructor: "Zagir",
-    drop: "$15",
+    drop: "$20",
     level: "Beginner Friendly",
     image: lady,
     durationMinutes: 60,
@@ -172,7 +172,7 @@ const weeklySchedule = [
     time: "2:00 PM",
     dance: "Open Level Kizomba",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Open Level",
     image: steven,
     durationMinutes: 60,
@@ -183,7 +183,7 @@ const weeklySchedule = [
     time: "3:00 PM",
     dance: "Open Level Bachata",
     instructor: "Stevenson",
-    drop: "$15",
+    drop: "$20",
     level: "Open Level",
     image: steven,
     durationMinutes: 60,
@@ -194,7 +194,7 @@ const weeklySchedule = [
     time: "4:00 PM",
     dance: "Beginner Salsa",
     instructor: "Desmond",
-    drop: "$15",
+    drop: "$20",
     level: "Beginner Friendly",
     image: desmond,
     durationMinutes: 60,
@@ -205,7 +205,7 @@ const weeklySchedule = [
     time: "5:00 PM",
     dance: "Intermediate & Beyond Salsa",
     instructor: "Desmond",
-    drop: "$15",
+    drop: "$20",
     level: "Intermediate & Beyond",
     image: desmond,
     durationMinutes: 60,
@@ -221,7 +221,17 @@ const weeklySchedule = [
     image: steven,
     durationMinutes: null,
   },
-].map((item) => ({ ...item, type: "freedom" }));
+].map((item) => ({
+  ...item,
+  type: "freedom",
+  ...(item.drop !== "Free"
+    ? {
+        registeredHourlyRate: 20,
+        walkInHourlyRate: 30,
+        walkInPrice: (30 * item.durationMinutes) / 60,
+      }
+    : {}),
+}));
 
 // Duration must be supplied by each independent instructor in independentClasses.
 // Supported fields: durationMinutes (number), duration ("60 min" / "1 hour"), or endTime ("8:00 PM").
@@ -250,7 +260,7 @@ const services = [
     icon: "👥",
     title: "Group Classes",
     description: "Friendly, energetic instruction for all experience levels.",
-    price: "$15 drop-in",
+    price: "$20/hr registered · $30/hr walk-in",
     duration: "Usually 60 minutes",
     styles: "Salsa · Bachata · Kizomba · Konpa",
   },
@@ -700,6 +710,33 @@ export default function Schedule() {
             title="Weekly class schedule"
             description="Every class shows its start time, end time when known, and total duration. Select multiple classes to book together."
           />
+          <aside className="mb-6 rounded-3xl border border-primary/25 bg-base-100 p-6 shadow-sm">
+            <h3 className="text-xl font-black">Freedom group class pricing</h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-primary/10 p-5">
+                <p className="text-sm font-bold">Register online in advance</p>
+                <p className="mt-2 text-3xl font-black text-primary">
+                  $20<span className="text-sm"> / hour</span>
+                </p>
+                <p className="mt-2 text-sm">
+                  Save $10 per hour by reserving your spot.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-base-200 p-5">
+                <p className="text-sm font-bold">
+                  Walk-in without registration
+                </p>
+                <p className="mt-2 text-3xl font-black">
+                  $30<span className="text-sm"> / hour</span>
+                </p>
+                <p className="mt-2 text-sm">No advance registration.</p>
+              </div>
+            </div>
+            <p className="mt-4 text-xs text-base-content/65">
+              Prices are based on class duration. Free classes and independent
+              instructor pricing are unchanged.
+            </p>
+          </aside>
           {onBreak && (
             <p className="mb-5 rounded-xl bg-warning/15 p-4 font-bold">
               No classes during the holiday break. The weekly schedule below
@@ -894,8 +931,18 @@ export default function Schedule() {
                             </span>
                             <span className="text-lg font-black text-primary">
                               {item.drop || "Ask instructor"}
+                              {item.registeredHourlyRate && (
+                                <span className="block text-right text-xs font-medium text-base-content/60">
+                                  With registration
+                                </span>
+                              )}
                             </span>
                           </div>
+                          {item.registeredHourlyRate && (
+                            <p className="mt-2 text-right text-xs font-semibold text-base-content/70">
+                              Walk-in: ${item.walkInPrice} without registration
+                            </p>
+                          )}
                           <h4 className="mt-4 min-h-12 text-xl font-black leading-tight">
                             {item.dance}
                           </h4>

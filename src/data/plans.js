@@ -1,25 +1,47 @@
 export const plans = [
   {
     id: 0,
-    name: "Drop-In",
+    name: "Drop-In — Advance Registration",
     category: "group",
-    price: "$15",
-    period: "/class",
-    description: "Perfect for trying a dance class.",
+    price: "$20",
+    period: "/hour",
+    description:
+      "Register online before attending your class and save $10 per hour.",
     features: [
-      "1 Group Dance Class",
-      "Professional Instructor",
+      "$20 Per Hour With Advance Registration",
+      "Save $10 Per Hour Compared to Walk-In",
+      "Professional Dance Instructor",
       "Beginner Friendly",
+      "No Membership Required",
       "No Commitment",
     ],
-    button: "Book Class",
+    button: "Register & Save",
+    popular: false,
+  },
+  {
+    id: 10,
+    name: "Drop-In — Walk-In",
+    category: "group",
+    price: "$30",
+    period: "/hour",
+    description:
+      "Attend a group dance class without advance registration, subject to availability.",
+    features: [
+      "$30 Per Hour Without Registration",
+      "No Advance Registration Required",
+      "Pay at the Studio",
+      "Professional Dance Instructor",
+      "No Membership Required",
+      "Subject to Class Availability",
+    ],
+    button: "View Class Schedule",
     popular: false,
   },
   {
     id: 1,
     name: "Monthly Basic",
     category: "group",
-    price: "$49",
+    price: "$79",
     period: "/month",
     description: "Start your dance journey at your own pace.",
     features: [
@@ -35,7 +57,7 @@ export const plans = [
     id: 2,
     name: "Monthly Plus",
     category: "group",
-    price: "$69",
+    price: "$99",
     period: "/month",
     description: "Enjoy more dancing and greater flexibility.",
     features: [
@@ -51,7 +73,7 @@ export const plans = [
     id: 3,
     name: "Unlimited Membership",
     category: "group",
-    price: "$99",
+    price: "$125",
     period: "/month",
     description: "Dance more, improve faster, and enjoy the community.",
     features: [
@@ -90,7 +112,7 @@ export const plans = [
     description: "Personalized private dance instruction for two.",
     features: [
       "Private Dance Instruction",
-      "1 Hour of Couples Private Lessons Per Week",
+      "1 Hour of Couples Private Training",
       "Designed for Two People",
       "Customized Training",
       "Lead & Follow Techniques",
@@ -123,7 +145,6 @@ export const plans = [
     special: true,
     badge: "COUPLES SPECIAL",
   },
-
   {
     id: 8,
     name: "Individual Private Monthly Special",
@@ -131,7 +152,7 @@ export const plans = [
     price: "$150",
     period: "/month",
     description:
-      "Enjoy personalized one-on-one dance training every week, plus unlimited group classes at Freedom Dance Studio.",
+      "Enjoy personalized one-on-one dance training every month, plus unlimited group classes at Freedom Dance Studio.",
     features: [
       "1 Hour of Private Training Per Month",
       "Unlimited Freedom Dance Studio Group Classes",
@@ -146,7 +167,6 @@ export const plans = [
     special: true,
     badge: "PRIVATE LESSON SPECIAL",
   },
-
   {
     id: 9,
     name: "From Zero to Hero — Couples VIP",

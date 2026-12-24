@@ -45,8 +45,9 @@ const instructors = [
     specialties: ["Bachata Sensual", "UrbanKiz", "Salsa", "Konpa"],
     bio: "Founder of Freedom Dance Studio, dedicated to helping students develop confidence, musicality, connection, and strong dance fundamentals.",
     videoIds: [8, 7, 11],
-    price: "$15",
-    priceLabel: "Group class",
+    price: "$20",
+    priceLabel: "Group class / hour",
+    walkInPrice: "$30",
   },
   {
     id: 2,
@@ -62,8 +63,9 @@ const instructors = [
     ],
     bio: "Helping dancers develop elegance, confidence, musicality, and expressive movement through creative styling.",
     videoIds: [6],
-    price: "$15",
-    priceLabel: "Group class",
+    price: "$20",
+    priceLabel: "Group class / hour",
+    walkInPrice: "$30",
   },
   {
     id: 3,
@@ -75,8 +77,9 @@ const instructors = [
     specialties: ["Salsa", "Partnerwork", "Musicality"],
     bio: "Bringing energy, technique, and a passion for salsa to help dancers improve their timing, fundamentals, and partner connection.",
     videoIds: [10],
-    price: "$15",
-    priceLabel: "Group class",
+    price: "$20",
+    priceLabel: "Group class / hour",
+    walkInPrice: "$30",
   },
   {
     id: 4,
@@ -88,8 +91,9 @@ const instructors = [
     specialties: ["Ladies Styling", "Body Movement", "Musicality"],
     bio: "Focused on helping dancers express themselves with elegance, confidence, and beautiful body movement.",
     videoIds: [6],
-    price: "$15",
-    priceLabel: "Group class",
+    price: "$20",
+    priceLabel: "Group class / hour",
+    walkInPrice: "$30",
   },
   {
     id: 5,
@@ -114,8 +118,9 @@ const instructors = [
     specialties: ["Bachata Sensual", "Partnerwork", "Student Support"],
     bio: "Creating a welcoming learning environment while helping dancers build confidence, connection, and partner dancing skills.",
     videoIds: [8],
-    price: "$15",
-    priceLabel: "Group class",
+    price: "$20",
+    priceLabel: "Group class / hour",
+    walkInPrice: "$30",
   },
 ];
 
@@ -438,6 +443,7 @@ function InstructorCard({ teacher, index, onBook, onPlay }) {
 
               <p className="text-2xl font-black text-primary">
                 {teacher.price}
+                {teacher.walkInPrice ? "/hr" : ""}
               </p>
             </div>
 
@@ -445,6 +451,20 @@ function InstructorCard({ teacher, index, onBook, onPlay }) {
               {teacher.priceLabel}
             </span>
           </div>
+
+          {teacher.walkInPrice && (
+            <div className="mb-4 rounded-xl bg-base-200 p-3 text-sm">
+              <p className="font-semibold">
+                $20/hour with advance registration
+              </p>
+              <p className="mt-1">
+                {teacher.walkInPrice}/hour without registration
+              </p>
+              <p className="mt-1 text-xs text-base-content/60">
+                Register in advance and save $10 per hour.
+              </p>
+            </div>
+          )}
 
           <button
             type="button"
